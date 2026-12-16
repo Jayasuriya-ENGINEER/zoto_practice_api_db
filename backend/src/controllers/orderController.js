@@ -2,49 +2,41 @@ const supabase = require('../config/supabase')
 
 const createOrder=async(req , res , next)=>
 {
-     /** try{
+     try{
         const uid=req.user.uid;
-       //this uid is taken from the auth and authoriz process
-
-       const {aid,product}=req.body; //as this contains product pid and quantity
-       //this product looks like an array of ={[pid,quantity],[....],...}
-
-       //extract the rid and check the availability from the product table
-       const available_item={rid,price,...}
-       const not_available_item={rid,price,...}
-       const less_balance_item={}
-
-       //wallet trans , 
-       //extract the from and to wallet id 
-       const from_id= //take from wallet table with uid
-       const to_id = //take from wallet table with rid
-
-       for(adding product amount)
-       {
-        //check availability like 
-        total_price={take from availabe_item * quantity}
-        if(total_price + delivery_fee<=from_id.wallet_id)
+        const {aid,items}=req.body;
+        
+        if(!aid || !items || items.length === 0)
         {
-            //proceed to transmit 
-            // activate RPC to reduce the stock count
-            // do transaction from wallet table
-            //record that amount in the wallet_trans
-            //total_bill+=total_price+delivery_fee
+            return res.status(400).json({
+                status: false,
+                msg: "must declare aid and item cart"
+            });
         }
 
-        else
+        const{data,error} = await supabase.rpc('create_order',
+            {
+                p_uid: uid,
+                p_aid: aid,
+                p_items: items
+            }
+        );
+
+        if(error)
         {
-            //just put it in the less_balance_item 
+            throw error;
         }
-       }
-
-       //then register like in the delivery or order table respectively 
-       //then return the available bill amount and things all ....
-
+        res.status(200).json({
+            status: true,
+            msg: "your order placed successfully",
+            data
+        });
        
 
     }catch(error)
     {
         next(error);
-    }**/
+    }
 }
+
+module.exports={createOrder};

@@ -22,8 +22,11 @@ const walletRoutes=require('./routes/walletRoutes')
 //for adding address
 const addressRoutes=require('./routes/addressRoutes');
 
+//for order management
+const ordermanagement=require('./routes/orderRoutes');
 
-
+//for some sample testing purpose
+const sample=require('./routes/sampletestpath');
 
 //for temp testing
 const authenticateUser = require('./middleware/authMiddleware');
@@ -83,6 +86,12 @@ app.use('/api/address',addressRoutes);
 
 //for wallet balance
 app.use('/api/wallet',walletRoutes);
+
+//for order management
+app.use('/api/order',ordermanagement);
+
+//for some testing purpose
+app.use('/api/test',sample);
 
 //important order for middlewares
 
