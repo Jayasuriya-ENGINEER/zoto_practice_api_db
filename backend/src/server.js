@@ -11,6 +11,34 @@ const supabase=require('./config/supabase');
 
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
+const userRoutes =require('./routes/userRoutes');
+const restaurantRoutes = require('./routes/restaurantRoutes');
+const productRoutes = require('./routes/productRoutes');
+
+
+//for wallet management
+const walletRoutes=require('./routes/walletRoutes')
+
+//for adding address
+const addressRoutes=require('./routes/addressRoutes');
+
+
+
+
+//for temp testing
+const authenticateUser = require('./middleware/authMiddleware');
+
+app.get('/api/test-auth', authenticateUser, (req, res) => {
+    res.json({
+        status: true,
+        msg: 'Authentication successful',
+        user: req.user
+    });
+});
+
+
+
+
 
 app.get('/health',(req,res)=>{
     //but no need for the req at this 
@@ -45,11 +73,24 @@ catch(error)
 }
 );
 
+app.use('/api/users',userRoutes);
+//for restaturant process
+app.use('/api/restaurants',restaurantRoutes);
+//for adding products
+app.use('/api/products',productRoutes);
+//for adding the addressroutes middleware
+app.use('/api/address',addressRoutes);
+
+//for wallet balance
+app.use('/api/wallet',walletRoutes);
+
 //important order for middlewares
 
 
 //first put the not fount middleware that is if any of the path doesn't match then it will look for the 404 middleware
 //and if some errors will occur then it will call the err handling middleware
+
+
 
 app.use(notFound);
 app.use(errorHandler);

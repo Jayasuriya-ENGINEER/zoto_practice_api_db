@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:3000/api/users/register
+description: ""
+url: http://localhost:3000/api/users/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"ph\": \"9876543212\",\r
+
+    \  \"password\": \"test@12345\"\r
+
+    }"
+order: 1000
