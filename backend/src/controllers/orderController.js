@@ -14,7 +14,7 @@ const createOrder=async(req , res , next)=>
             });
         }
 
-        const{data,error} = await supabase.rpc('create_order',
+        const{data,error} = await supabase.rpc('order_create',
             {
                 p_uid: uid,
                 p_aid: aid,
