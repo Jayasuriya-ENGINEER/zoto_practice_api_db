@@ -8,9 +8,122 @@ const authorizeRoles = require('../middleware/roleMiddleware');
 const {addProducts,getRestaurantProducts,getProductbyId,getproductbyName,updateProduct} = require('../controllers/productController');
 
 
-router.get('/getproducts/:rs_id',getRestaurantProducts); //here after : , it is act like a placeholder
-router.get('/search',getproductbyName);
-router.get('/:pid', getProductbyId);
+//for search by pid
+/**
+ * @swagger
+ * /api/products/{pid}:
+ *   get:
+ *     summary: Get product by ID
+ *     tags:
+ *       - HOTEL
+ *     parameters:
+ *       - in: path
+ *         name: pid
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: Product ID
+ *     responses:
+ *       200:
+ *         description: Product retrieved successfully
+ *       404:
+ *         description: Product not found
+ */
+
+//get the products of the restaurant by rs_id
+/**
+ * @swagger
+ * /api/products/getproducts/{rs_id}:
+ *   get:
+ *     summary: Get all products of a restaurant
+ *     tags:
+ *       - HOTEL
+ *     parameters:
+ *       - in: path
+ *         name: rs_id
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: Restaurant ID
+ *     responses:
+ *       200:
+ *         description: Products retrieved successfully
+ *       400:
+ *         description: Invalid restaurant ID
+ */
+
+//get the products by name
+/**
+ * @swagger
+ * /api/products/search:
+ *   get:
+ *     summary: Search products by name
+ *     tags:
+ *       - HOTEL
+ *     parameters:
+ *       - in: query
+ *         name: name
+ *         required: true
+ *         schema:
+ *           type: string
+ *         example: Cold Coffee
+ *         description: Product name to search
+ *     responses:
+ *       200:
+ *         description: Matching products retrieved successfully
+ *       400:
+ *         description: Product name is required
+ */
+
+//patch work
+/**
+ * @swagger
+ * /api/products/{pid}:
+ *   patch:
+ *     summary: Update product details
+ *     tags:
+ *       - HOTEL
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: pid
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: Product ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Fresh Cold Coffee
+ *               category:
+ *                 type: string
+ *                 example: Beverages
+ *               price:
+ *                 type: number
+ *                 format: double
+ *                 example: 140.50
+ *               description:
+ *                 type: string
+ *                 example: Freshly prepared cold coffee
+ *               availability:
+ *                 type: integer
+ *                 example: 15
+ *     responses:
+ *       200:
+ *         description: Product updated successfully
+ *       404:
+ *         description: Product not found
+ */
 
 
 /**
@@ -27,7 +140,7 @@ router.get('/:pid', getProductbyId);
  *           schema:
  *             type: object
  *             properties:
- *               rs_id: --but here do we need rs_id, we already have the rs_id as a uid gained from JWT
+ *               rs_id:
  *                 type: string
  *                 format: uuid
  *               category:
@@ -48,6 +161,18 @@ router.get('/:pid', getProductbyId);
  *       400:
  *         description: Invalid input
  */
+
+
+
+
+
+
+
+
+router.get('/getproducts/:rs_id',getRestaurantProducts); //here after : , it is act like a placeholder
+router.get('/search',getproductbyName);
+router.get('/:pid', getProductbyId);
+
 
 
 
