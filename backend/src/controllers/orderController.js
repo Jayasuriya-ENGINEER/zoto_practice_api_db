@@ -1,5 +1,8 @@
 const supabase = require('../config/supabase')
 
+
+
+// =============================== 
 const createOrder=async(req , res , next)=>
 {
      try{
@@ -21,6 +24,8 @@ const createOrder=async(req , res , next)=>
                 p_items: items
             }
         );
+
+        //from here we need to call the another function for order assignemnt    
 
         if(error)
         {

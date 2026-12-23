@@ -1,10 +1,17 @@
 const express=require('express');
 const cors=require('cors');
+//for swagger documentation
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./config/swagger');
+
 
 //now initilise it
 const app=express();
 app.use(cors());
 app.use(express.json());
+
+//swagger documentation route
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 //now initilise the supabase
 const supabase=require('./config/supabase');
